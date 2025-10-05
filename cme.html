@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What is a CME?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="asteroid-field">
+        <div id="asteroid1-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid1" onclick="popAsteroid(1)"></div>
+        <div id="asteroid2-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid2" onclick="popAsteroid(2)"></div>
+        <div id="asteroid3-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid3" onclick="popAsteroid(3)"></div>
+        <div id="asteroid4-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid4" onclick="popAsteroid(4)"></div>
+        <div id="asteroid5-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid5" onclick="popAsteroid(5)"></div>
+    </div>
+    <audio id="pop-sound" src="audio/pop.mp3"></audio>
+    <div id="orientation-prompt"><img src="images/rotate-phone.png" alt="Rotate phone"><p>Please rotate your device!</p></div>
+
+    <div class="app-container">
+    <audio id="narration" src="audio/cme.mp3"></audio>
+
+    <div id="cme-slider-container">
+        <img id="cme-image-before" src="images/cme-1.png" alt="CME leaving the Sun">
+        <img id="cme-image-after" src="images/cme-2.png" alt="CME hitting Earth's shield">
+        <input type="range" min="0" max="100" value="0" class="cme-slider" id="cme-slider">
+    </div>
+    
+    <div class="button-group" id="cme-buttons" style="display: none;">
+        <a href="#" class="button" onclick="document.getElementById('narration').play(); return false;">▶️ Play Narration</a>
+        <a href="solarflare.html" class="button">What Else Can The Sun Do?</a>
+    </div>
+  </div>
+    <script src="script.js"></script>
+</body>
+</html>

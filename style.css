@@ -1,0 +1,403 @@
+/* --- MODERN COMIC BOOK THEME --- */
+
+/* 1. Fonts from Google */
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@400;700&display=swap');
+
+/* --- CORRECTED ANIMATED STARRY SKY BACKGROUND --- */
+
+/* This is the new, corrected animation */
+@keyframes move-background {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 0 -10000px; /* A very large value creates a long, slow scroll */
+    }
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #1c1c1c;
+    margin: 0;
+
+    cursor: url('images/rocket.png'), auto; /* Custom rocket cursor */
+    
+    /* --- Animated Background --- */
+    background-color: #000;
+    background-image: 
+        url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/1231630/stars.png),
+        url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/1231630/twinkling.png);
+    background-repeat: repeat;
+    
+    /* This is the corrected animation call */
+    animation: move-background 200s linear infinite; 
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+
+/* 3. The Main App Container */
+.app-container {
+    width: 100%;
+    max-width: 800px;
+    background-color: #322f2f;
+    border: 3px solid #1c1c1c;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 8px 8px 0px rgba(0, 0, 0, 1);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    animation: fade-in 0.6s ease-out;
+}
+
+/* 4. Images */
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 2px solid #1c1c1c;
+}
+
+/* 5. Comic-Style Typography */
+h1, h2 {
+    font-family: 'Bangers', cursive;
+    color: #007BFF; /* A strong, professional blue */
+    letter-spacing: 1.5px;
+    -webkit-text-stroke: 1px #1c1c1c;
+    text-stroke: 1px #1c1c1c;
+    margin: 0;
+    font-size: 3.5em;
+}
+
+h2 {
+    font-size: 2.8em;
+    color: #fd5e53; /* A vibrant, energetic red */
+}
+
+p {
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0 10px;
+    font-weight: 400;
+}
+
+/* 6. Professional Buttons with a Comic Flair */
+.button {
+    display: inline-block;
+    background-color: #FFC107; /* Bright, warning yellow */
+    color: #1c1c1c;
+    padding: 12px 28px;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 1.1em;
+    border-radius: 12px;
+    border: 3px solid #1c1c1c;
+    margin: 5px;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 1);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.button:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px rgba(0, 0, 0, 1);
+}
+
+.button-group { margin-top: 5px; }
+
+/* 7. Hero Selection Screen */
+.hero-choice { display: flex; justify-content: space-around; align-items: flex-start; flex-wrap: wrap; gap: 20px; width: 100%; }
+.hero-choice a { text-decoration: none; color: #1c1c1c; font-family: 'Bangers', cursive; font-size: 1.8em; transition: transform 0.2s ease; }
+.hero-choice a:hover { transform: scale(1.1) rotate(-2deg); }
+.hero-choice img { width: 130px; height: 130px; object-fit: cover; border-radius: 50%; border: 4px solid #1c1c1c; }
+
+/* 8. Story Panels */
+.story-section {
+    background: #f8f9fa;
+    border: 2px solid #1c1c1c;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 10px;
+    animation: slide-up 0.7s 0.2s ease-out backwards;
+}
+
+/* --- FUNCTIONAL STYLES (DO NOT CHANGE) --- */
+#orientation-prompt { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #F0F2F5; z-index: 9999; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+#orientation-prompt p { font-family: 'Bangers', cursive; font-size: 2em; color: #000; }
+#orientation-prompt img { width: 100px; margin-bottom: 20px; border: none; animation: rotate-animation 2s infinite linear; }
+@keyframes rotate-animation { from { transform: rotate(0deg); } to { transform: rotate(90deg); } }
+@media (orientation: portrait) { #orientation-prompt { display: flex; } .app-container { display: none; } }
+@keyframes fade-in { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+@keyframes slide-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* --- 11. FINAL INTERACTIVE ASTEROID FIELD (WRAPPER METHOD) --- */
+
+.asteroid-field {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* The WRAPPER handles the MOVEMENT and SIZING */
+.asteroid-wrapper {
+    position: absolute;
+    pointer-events: all;
+    will-change: transform;
+}
+
+/* The IMAGE handles the APPEARANCE and CLICK */
+.asteroid {
+    width: 100%; /* Image fills the wrapper */
+    height: 100%;
+    cursor: pointer;
+    border: none;
+    border-radius: 50%;
+    mix-blend-mode: screen; /* Optional trick to hide image background */
+}
+
+/* --- Wrapper Positions & Animations --- */
+#asteroid1-wrapper { top: 10%; width: 65px; height: 65px; animation: drift-1 25s infinite linear backwards; }
+#asteroid2-wrapper { top: 60%; width: 40px; height: 40px; animation: drift-2 35s infinite linear 5s backwards; }
+#asteroid3-wrapper { top: 80%; width: 50px; height: 50px; animation: drift-1 30s infinite linear 12s backwards; }
+#asteroid4-wrapper { top: 30%; width: 55px; height: 55px; animation: drift-3 28s infinite linear 8s backwards; }
+#asteroid5-wrapper { top: 5%; width: 45px; height: 45px; animation: drift-2 40s infinite linear 15s backwards; }
+
+/* --- Keyframes for Drifting --- */
+@keyframes drift-1 { from { transform: translateX(-150px) rotate(0deg); } to { transform: translateX(110vw) rotate(360deg); } }
+@keyframes drift-2 { from { transform: translateX(-150px) rotate(360deg); } to { transform: translateX(110vw) rotate(0deg); } }
+@keyframes drift-3 { from { transform: translateX(-110px) rotate(0deg); } to { transform: translateX(150vw) rotate(360deg); } }
+
+
+/* --- The Explosion Effect --- */
+/* This class is now added to the IMAGE, not the wrapper */
+.asteroid.popped {
+    animation: pop 1s ease-out forwards;
+}
+
+@keyframes pop {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(3) rotate(90deg); opacity: 0; }
+}
+
+/* --- NEW TITLE SCREEN LAYOUT --- */
+
+/* This container will hold the image and the button */
+.title-container {
+    position: relative; /* This is the key to positioning children on top of it */
+    width: 100%;
+}
+
+/* This positions the button within the container */
+.title-container .button {
+    position: absolute;   /* Takes the button out of the normal flow */
+    bottom: 20px;         /* Positions it 20px from the bottom of the container */
+    left: 50%;            /* Moves the button's left edge to the center */
+    transform: translateX(-50%); /* Pulls the button back by half its own width to perfectly center it */
+    z-index: 10;          /* Ensures the button is on top of the image */
+}
+
+/* --- 13. INTERACTIVE SLIDESHOW STYLES --- */
+
+/* Hide all slides by default */
+.slide {
+  display: none;
+  position: relative; /* Needed for transform origin */
+  transform-style: preserve-3d; /* For 3D flip effect */
+}
+
+/* This makes sure the FIRST slide is visible on load */
+.slide:first-child {
+  display: block;
+}
+
+.slideshow-container {
+  max-width: 1000px;
+  position: relative;
+  margin: 0 auto; /* Reduced bottom margin */
+  background-color: transparent; /* Ensure no background interferes */
+  overflow: hidden; /* Important for animation to clip properly */
+}
+
+/* --- Page Flip Animation --- */
+
+/* Keyframe for flipping right */
+@keyframes flipRight {
+  0% { transform: rotateY(0deg); opacity: 1; }
+  50% { transform: rotateY(90deg); opacity: 0.5; }
+  100% { transform: rotateY(180deg); opacity: 0; }
+}
+
+/* Keyframe for flipping left */
+@keyframes flipLeft {
+  0% { transform: rotateY(0deg); opacity: 1; }
+  50% { transform: rotateY(-90deg); opacity: 0.5; }
+  100% { transform: rotateY(-180deg); opacity: 0; }
+}
+
+/* Class to apply for the current outgoing slide */
+.flip-out-right {
+  animation: flipRight 0.8s ease-in-out forwards;
+}
+
+.flip-out-left {
+  animation: flipLeft 0.8s ease-in-out forwards;
+}
+
+/* Class for the new incoming slide - this needs to "appear" after the old one flips out */
+/* The incoming slide should typically just appear with display: block and maybe a fade-in.
+   The 'fade' class handles this naturally. We don't need a specific 'flip-in' animation
+   because we want it to *appear* after the flip, not *perform* a flip.
+*/
+
+/* --- SNEEZE SLIDER INTERACTION (MAGIC NUMBER METHOD) --- */
+
+#sneeze-slider-container {
+    position: relative;
+    width: 100%;
+    height: 0;
+    /* --- PUT YOUR CALCULATED NUMBER HERE --- */
+    padding-bottom: 70.66%; /* <-- REPLACE 56.25 with your number! */
+    margin: 0 auto 10px auto;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#sneeze-slider-container img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    transition: opacity 0.5s ease-in-out;
+}
+
+#sneeze-image-after {
+    opacity: 0;
+}
+
+/* Styling the Slider */
+.sneeze-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 80%;
+    height: 15px;
+    background: #ddd;
+    outline: none;
+    border-radius: 10px;
+    border: 2px solid #1c1c1c;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+/* Styling the slider thumb */
+.sneeze-slider::-webkit-slider-thumb, .sneeze-slider::-moz-range-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 30px; height: 30px;
+    background: #FFC107; cursor: pointer;
+    border-radius: 50%; border: 3px solid #1c1c1c;
+}
+
+/* --- CME SLIDER INTERACTION (DEFINITIVE FIX) --- */
+
+#cme-slider-container {
+    position: relative;
+    width: 100%;
+    height: 0;
+    padding-bottom: 70.66%; /* Make sure this is your correct magic number */
+    margin: 0 auto 10px auto;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#cme-slider-container img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    transition: opacity 0.5s ease-in-out;
+}
+
+#cme-image-after {
+    opacity: 0;
+}
+
+/* Styling the Slider */
+.cme-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 50%; 
+    height: 30px;
+    background: transparent;
+    outline: none;
+    position: absolute;
+    top: 50%; 
+    left: 40%; 
+    transform: translateY(-50%); 
+    z-index: 10;
+    cursor: grab;
+}
+
+/* --- SEPARATED STYLES FOR EACH BROWSER --- */
+
+/* Style the slider track for Chrome/Safari/Edge */
+.cme-slider::-webkit-slider-runnable-track {
+    background: rgba(255, 255, 255, 0.3);
+    height: 10px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Style the slider track for Firefox */
+.cme-slider::-moz-range-track {
+    background: rgba(255, 255, 255, 0.3);
+    height: 10px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Style the slider thumb for Chrome/Safari/Edge */
+.cme-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 250px;
+    height: 250px;
+    background: url('images/cme-slider-thumb.png') no-repeat center center;
+    background-size: contain;
+    cursor: grab;
+    border: none;
+    border-radius: 0;
+    margin-top: -120px; 
+    transform: translateX(-125px);
+}
+
+/* Style the slider thumb for Firefox */
+.cme-slider::-moz-range-thumb {
+    width: 250px;
+    height: 250px;
+    background: url('images/cme-slider-thumb.png') no-repeat center center;
+    background-size: contain;
+    cursor: grab;
+    border: none;
+    border-radius: 0;
+    margin-top: -120px;
+    transform: translateX(-170px);
+}

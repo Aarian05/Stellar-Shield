@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You're a Hero!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="asteroid-field">
+        <div id="asteroid1-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid1" onclick="popAsteroid(1)"></div>
+        <div id="asteroid2-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid2" onclick="popAsteroid(2)"></div>
+        <div id="asteroid3-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid3" onclick="popAsteroid(3)"></div>
+        <div id="asteroid4-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid4" onclick="popAsteroid(4)"></div>
+        <div id="asteroid5-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid5" onclick="popAsteroid(5)"></div>
+    </div>
+    <audio id="pop-sound" src="audio/pop.mp3"></audio>
+    <div id="orientation-prompt"><img src="images/rotate-phone.png" alt="Rotate phone"><p>Please rotate your device!</p></div>
+
+    <div class="app-container">
+        <audio id="narration" src="audio/end.mp3"></audio>
+        <img src="images/all-heroes.png" alt="All heroes together">
+        [span_27](start_span)<h2>You Can Be A Space Weather Hero Too[span_27](end_span)!</h2>
+        [span_28](start_span)<p>And so, every day, the heroes of Earth and space are watching out for us.[span_28](end_span) Look up at the sky, learn about the sun and always be ready to solve a problem. [span_29](start_span)Next time, you see the Northern Lights, remember it's all part of the big, exciting story of space weather.[span_29](end_span)</p>
+        <div class="button-group">
+            <a href="#" class="button" onclick="document.getElementById('narration').play(); return false;">▶️ Play Narration</a>
+            <a href="index.html" class="button">PLAY AGAIN</a>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

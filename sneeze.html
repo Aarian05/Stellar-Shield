@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Sun's Big Ahchoo!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="asteroid-field">
+        <div id="asteroid1-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid1" onclick="popAsteroid(1)"></div>
+        <div id="asteroid2-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid2" onclick="popAsteroid(2)"></div>
+        <div id="asteroid3-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid3" onclick="popAsteroid(3)"></div>
+        <div id="asteroid4-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid4" onclick="popAsteroid(4)"></div>
+        <div id="asteroid5-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid5" onclick="popAsteroid(5)"></div>
+    </div>
+    <audio id="pop-sound" src="audio/pop.mp3"></audio>
+    <div id="orientation-prompt"><img src="images/rotate-phone.png" alt="Rotate phone"><p>Please rotate your device!</p></div>
+
+    <div class="app-container">
+    <audio id="narration" src="audio/sneeze.mp3"></audio>
+
+    <div id="sneeze-slider-container">
+        <img id="sneeze-image-before" src="images/sun-sneeze.png" alt="The Sun about to sneeze">
+        <img id="sneeze-image-after" src="images/sun-sneeze-flash.png" alt="The Sun sneezing">
+
+        <input type="range" min="0" max="100" value="0" class="sneeze-slider" id="sneeze-slider">
+    </div>
+    
+    <div class="button-group" id="sneeze-buttons" style="display: none;">
+        <a href="#" class="button" onclick="document.getElementById('narration').play(); return false;">▶️ Play Narration</a>
+        <a href="cme.html" class="button">What Happens When It Reaches Us?</a>
+    </div>
+  </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>

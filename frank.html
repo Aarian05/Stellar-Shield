@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Frank's Story</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="asteroid-field">
+        <div id="asteroid1-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid1" onclick="popAsteroid(1)"></div>
+        <div id="asteroid2-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid2" onclick="popAsteroid(2)"></div>
+        <div id="asteroid3-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid3" onclick="popAsteroid(3)"></div>
+        <div id="asteroid4-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid4" onclick="popAsteroid(4)"></div>
+        <div id="asteroid5-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid5" onclick="popAsteroid(5)"></div>
+    </div>
+    <audio id="pop-sound" src="audio/pop.mp3"></audio>
+    <div id="orientation-prompt"><img src="images/rotate-phone.png" alt="Rotate phone"><p>Please rotate your device!</p></div>
+
+    <div class="app-container">
+        <audio id="narration" src="audio/frank.mp3"></audio>
+        <div class="story-section">
+            <h2>The Problem</h2>
+            <img src="images/frank-problem.png" alt="Frank's tractor driving in zig-zags">
+            [span_23](start_span)<p>Down on the farm, Frank is using a special GPS tool for straight rows.[span_23](end_span) [span_24](start_span)He shouts, "Ahh! That funny space mist is playing tricks on the GPS signal, making the tractor drive in a funny zig-zag line!".[span_24](end_span) [span_25](start_span)This is caused by charged particles delaying GPS signals.[span_25](end_span)</p>
+        </div>
+        <div class="story-section">
+            <h2>The Solution</h2>
+            <img src="images/frank-solution.png" alt="Frank steering manually">
+            <p>Frank laughs, "Haha! I know exactly what to do!". [span_26](start_span)He turns off the GPS tool and grabs the steering wheel, using his expert skills to make the rows straight even without the computer.[span_26](end_span)</p>
+        </div>
+        <div class="button-group">
+            <a href="#" class="button" onclick="document.getElementById('narration').play(); return false;">▶️ Play Narration</a>
+            <a href="heroes.html" class="button">Help Another Hero</a>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

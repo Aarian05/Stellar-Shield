@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What is a Solar Flare?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="asteroid-field">
+        <div id="asteroid1-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid1" onclick="popAsteroid(1)"></div>
+        <div id="asteroid2-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid2" onclick="popAsteroid(2)"></div>
+        <div id="asteroid3-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid3" onclick="popAsteroid(3)"></div>
+        <div id="asteroid4-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid4" onclick="popAsteroid(4)"></div>
+        <div id="asteroid5-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid5" onclick="popAsteroid(5)"></div>
+    </div>
+    <audio id="pop-sound" src="audio/pop.mp3"></audio>
+    <div id="orientation-prompt"><img src="images/rotate-phone.png" alt="Rotate phone"><p>Please rotate your device!</p></div>
+
+    <div class="app-container">
+        <audio id="narration" src="audio/solarflare.mp3"></audio>
+        <img src="images/solar-flare-info.png" alt="Solar Flare Info">
+        <h2>Solar Flare</h2>
+        <div class="story-section">
+            [span_16](start_span)<p>The sun can shake with a huge explosion of light and energy, called a solar flare.[span_16](end_span) [span_17](start_span)It's so bright, we can see it with special telescopes[span_17](end_span)! [span_18](start_span)It takes around 8 minutes to reach our planet, Earth.[span_18](end_span)</p>
+        </div>
+        <div class="button-group">
+            <a href="#" class="button" onclick="document.getElementById('narration').play(); return false;">▶️ Play Narration</a>
+            <a href="heroes.html" class="button">Now, Let's Help!</a>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

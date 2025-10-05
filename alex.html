@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astronaut Alex's Story</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="asteroid-field">
+        <div id="asteroid1-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid1" onclick="popAsteroid(1)"></div>
+        <div id="asteroid2-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid2" onclick="popAsteroid(2)"></div>
+        <div id="asteroid3-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid3" onclick="popAsteroid(3)"></div>
+        <div id="asteroid4-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid4" onclick="popAsteroid(4)"></div>
+        <div id="asteroid5-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid5" onclick="popAsteroid(5)"></div>
+    </div>
+    <audio id="pop-sound" src="audio/pop.mp3"></audio>
+    <div id="orientation-prompt"><img src="images/rotate-phone.png" alt="Rotate phone"><p>Please rotate your device!</p></div>
+
+    <div class="app-container">
+        <audio id="narration" src="audio/alex.mp3"></audio>
+        <div class="story-section">
+            <h2>The Problem</h2>
+            <img src="images/alex-problem.png" alt="Alex worried in space station">
+            [span_14](start_span)<p>Astro Alex's home, the space station, stays in a perfect orbit.[span_14](end_span) [span_15](start_span)But Alex says, "This puffy breath is making the edge of the atmosphere get thicker again. It's making my space station harder to fly and it will slowly start to drift closer to Earth".[span_15](end_span) [span_16](start_span)This is called atmospheric drag.[span_16](end_span)</p>
+        </div>
+        <div class="story-section">
+            <h2>The Solution</h2>
+            <img src="images/alex-solution.png" alt="Alex happy after fixing the station">
+            <p>Astro Alex turns on the space station's little thrusters. [span_17](start_span)Poof, Poof, Poof[span_17](end_span)!!! [span_18](start_span)A few little pushes and the space station is back on its perfect track, safe and sound.[span_18](end_span)</p>
+        </div>
+        <div class="button-group">
+            <a href="#" class="button" onclick="document.getElementById('narration').play(); return false;">▶️ Play Narration</a>
+            <a href="heroes.html" class="button">Help Another Hero</a>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Hero</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="asteroid-field">
+        <div id="asteroid1-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid1" onclick="popAsteroid(1)"></div>
+        <div id="asteroid2-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid2" onclick="popAsteroid(2)"></div>
+        <div id="asteroid3-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid3" onclick="popAsteroid(3)"></div>
+        <div id="asteroid4-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid4" onclick="popAsteroid(4)"></div>
+        <div id="asteroid5-wrapper" class="asteroid-wrapper"><img src="images/asteroid.png" alt="asteroid" class="asteroid" id="asteroid5" onclick="popAsteroid(5)"></div>
+    </div>
+    <audio id="pop-sound" src="audio/pop.mp3"></audio>
+    <div id="orientation-prompt"><img src="images/rotate-phone.png" alt="Rotate phone"><p>Please rotate your device!</p></div>
+
+    <div class="app-container">
+        <audio id="narration" src="audio/heroes.mp3"></audio>
+        <h2>Direct Impact on Earthlings</h2>
+        <p>We've got to follow what ticklish troubles the space wind will cause on Earth! [span_13](start_span)Who will you help first?[span_13](end_span)</p>
+        <div class="hero-choice">
+            <a href="penny.html"><img src="images/penny-icon.png" alt="Pilot Penny"><span>Pilot Penny</span></a>
+            <a href="frank.html"><img src="images/frank-icon.png" alt="Farmer Frank"><span>Farmer Frank</span></a>
+            <a href="alex.html"><img src="images/alex-icon.png" alt="Astronaut Alex"><span>Astronaut Alex</span></a>
+        </div>
+        <div class="button-group">
+            <a href="#" class="button" onclick="document.getElementById('narration').play(); return false;">▶️ Play Narration</a>
+            <a href="end.html" class="button">Mission Complete!</a>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
